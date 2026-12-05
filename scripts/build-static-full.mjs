@@ -48,10 +48,10 @@ const stop = (message) => {
 // What it starts from: the first build's files and report
 // ---------------------------------------------------------------------------
 
-const reportFile = path.join(dist, REPORT_NAME);
+const reportFile = path.join(root, REPORT_NAME);
 if (!fs.existsSync(reportFile)) {
   stop(
-    `dist/${REPORT_NAME} is missing. Run \`npm run build:static:full\`, which runs the first build before this one.`,
+    `${REPORT_NAME} is missing. Run \`npm run build:static:full\`, which runs the first build before this one.`,
   );
 }
 const report = JSON.parse(fs.readFileSync(reportFile, 'utf8'));
@@ -321,7 +321,7 @@ fs.writeFileSync(
   `${allMarkdown.join('\n\n---\n\n')}\n`,
 );
 
-writeReport(dist, report.site, report.pages);
+writeReport(root, report.site, report.pages);
 printReport('build:static:full', report.site, report.pages, {
   suggestFull: false,
 });

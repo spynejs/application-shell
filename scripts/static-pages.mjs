@@ -22,10 +22,12 @@ export const markdownOf = ({ heading, address, description, body }) =>
     .filter(Boolean)
     .join('\n\n');
 
-export const writeReport = (dist, site, pages) => {
+// The report is a note on the build, not a part of the site: it is written at
+// the project's root, which .gitignore names, and never into dist/.
+export const writeReport = (root, site, pages) => {
   const incomplete = pages.filter((entry) => !entry.complete).length;
   fs.writeFileSync(
-    path.join(dist, REPORT_NAME),
+    path.join(root, REPORT_NAME),
     `${JSON.stringify({ site, routes: pages.length, incomplete, pages }, null, 2)}\n`,
   );
 };
@@ -45,7 +47,7 @@ export const printReport = (name, site, pages, { suggestFull }) => {
       console.log(`              ${gap.reason}: ${gap.detail}`);
   }
   console.log(
-    `\n  also written: sitemap.xml, robots.txt, llms.txt, llms-full.txt, ${REPORT_NAME}`,
+    `\n  also written: sitemap.xml, robots.txt, llms.txt, llms-full.txt\n  the report: ${REPORT_NAME}, at the project's root`,
   );
   const incomplete = pages.filter((entry) => !entry.complete).length;
   if (incomplete > 0 && suggestFull) {

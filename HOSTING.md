@@ -83,11 +83,11 @@ This configuration works for all established hosting platforms, including static
 Before Deploying the Static Build
 
 •	Set the site's public address in src/static/data/app.model.json, as site.url (https://example.com). The build stops without it, because the canonical addresses and the sitemap are written from it.
-•	Set the picture a shared link shows, as site.image: an address, or a path under the site.
+•	Set the picture a shared link shows, as site.image: an address, or a path under the site. It starts as the template's placeholder, a plain picture; replace it with the site's own.
 •	Run npm run build:static and deploy dist/.
 •	Run it again whenever the content changes. The pages' files are written at build time and do not follow a later edit on their own.
 
-The build prints a report and saves it as dist/static-report.json: for each page, what was written and what could not be. A page that depends on what only a browser has is reported as incomplete; npm run build:static:full draws those pages in a browser already on the machine. It is optional, and installs nothing by itself.
+The build prints a report and saves it as static-report.json at the project's root, outside dist/: for each page, what was written and what could not be. A page that depends on what only a browser has is reported as incomplete; npm run build:static:full draws those pages in a browser already on the machine. It is optional, and installs nothing by itself.
 
 ⸻
 

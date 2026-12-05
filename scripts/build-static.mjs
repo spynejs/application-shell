@@ -134,8 +134,19 @@ const siteTitle = decode(
 const siteDescription = decode(
   (attr(shell, 'meta', 'name', 'description', 'content') ?? '').trim(),
 );
+// A page is never written without a picture: where site.image is empty, the
+// template's placeholder stands in, and the report says so.
+const PLACEHOLDER_IMAGE = '/assets/static/imgs/og-placeholder.png';
 const imageGiven = String(model.site?.image ?? '').trim();
-const siteImage = imageGiven ? new URL(imageGiven, `${siteUrl}/`).href : '';
+const placeholderThere = fs.existsSync(path.join(dist, PLACEHOLDER_IMAGE));
+const imagePath = imageGiven || (placeholderThere ? PLACEHOLDER_IMAGE : '');
+const siteImage = imagePath ? new URL(imagePath, `${siteUrl}/`).href : '';
+const imageNote =
+  imagePath === PLACEHOLDER_IMAGE
+    ? `a shared link shows the template's placeholder picture; give \`site.image\` in ${path.relative(root, modelFile)} your own`
+    : imagePath === ''
+      ? `no picture for a shared link: \`site.image\` is empty in ${path.relative(root, modelFile)}`
+      : '';
 
 // ---------------------------------------------------------------------------
 // The pages, from the model
@@ -694,6 +705,7 @@ fs.writeFileSync(
   `${allMarkdown.join('\n\n---\n\n')}\n`,
 );
 
-writeReport(dist, siteUrl, report);
+writeReport(root, siteUrl, report);
 printReport('build:static', siteUrl, report, { suggestFull: true });
+if (imageNote) console.log(`\n  ${imageNote}`);
 process.exit(0);

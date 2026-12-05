@@ -4,6 +4,7 @@ import { UIMenuDrawerView } from 'components/ui-elements/ui-menu-drawer-view.js'
 import { StageContainer } from 'components/stage-container.js';
 import { UIFooterView } from 'components/ui-elements/ui-footer-view.js';
 import { LocalStorageNullView } from 'components/ui-elements/null-views/local-storage-null-view.js';
+import { PageTitleNullView } from 'components/ui-elements/null-views/page-title-null-view.js';
 
 export class AppContainerTraits extends SpyneTrait {
   constructor(context) {
@@ -36,5 +37,6 @@ export class AppContainerTraits extends SpyneTrait {
     this.appendView(new StageContainer());
     this.appendView(new UIFooterView());
     new LocalStorageNullView().appendToNull();
+    new PageTitleNullView().appendToNull();
   }
 }
